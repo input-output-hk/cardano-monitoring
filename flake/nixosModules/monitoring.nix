@@ -184,6 +184,8 @@ parts: {
             # The password used for bootstrapping.
             security.admin_password = "$__file{${config.sops.secrets.grafana-password.path}}";
 
+            service_accounts.token_expiration_day_limit = 90;
+
             # Encrypts the secrets Grafana keeps in its database. Until
             # monitoring.grafanaSecretKeyRotated is set, this is Grafana's
             # public default, which NixOS 26.05 no longer sets for us.
