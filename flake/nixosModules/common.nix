@@ -240,6 +240,18 @@
             metrics_path = "/metrics"
           }
 
+          ${optionalString config.services.loki.enable ''
+            prometheus.scrape "integrations_loki" {
+              scheme = "http"
+              targets = [{
+                __address__ = "127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}",
+              }]
+              forward_to = [prometheus.remote_write.integrations.receiver]
+              job_name = "integrations/loki"
+              metrics_path = "/metrics"
+            }
+          ''}
+
           prometheus.scrape "integrations_blackbox" {
             scheme = "http"
             targets = [${optionalString (blackboxTarget != null) ''
